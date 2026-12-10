@@ -44,20 +44,20 @@ DB_HOST=sqlXXX.infinityfree.com
 DB_PORT=3306
 DB_DATABASE=if0_XXXXXXXX_fauzan
 DB_USERNAME=if0_XXXXXXXX
-DB_PASSWORD=password-akun-hosting
+DB_PASSWORD="password-akun-hosting"
 
 SESSION_DRIVER=database
 CACHE_STORE=file
 QUEUE_CONNECTION=sync
 
 ADMIN_EMAIL=email-anda@usu.ac.id
-ADMIN_PASSWORD=PasswordSangatKuat#2026
+ADMIN_PASSWORD="PasswordSangatKuat#2026"
 SEED_DEMO=false
 BOOK_MAX_UPLOAD_MB=10
 IMAGE_MAX_UPLOAD_MB=4
 ```
 
-`APP_KEY` dapat disalin dari `.env` lokal (nilai yang dibuat `php artisan key:generate`). Aktifkan sertifikat SSL gratis di Control Panel InfinityFree (menu *Free SSL Certificates*) sebelum menyetel `FORCE_HTTPS=true`; bila SSL belum aktif, biarkan `false` agar website tidak dialihkan ke alamat yang belum bersertifikat.
+Apit nilai yang memuat karakter `#`, spasi, atau `$` dengan tanda kutip ganda; tanpa tanda kutip, `#` dianggap awal komentar dan nilainya terpotong. `APP_KEY` dapat disalin dari `.env` lokal (nilai yang dibuat `php artisan key:generate`). Aktifkan sertifikat SSL gratis di Control Panel InfinityFree (menu *Free SSL Certificates*) sebelum menyetel `FORCE_HTTPS=true`; bila SSL belum aktif, biarkan `false` agar website tidak dialihkan ke alamat yang belum bersertifikat.
 
 ## 6. Mengisi Database
 

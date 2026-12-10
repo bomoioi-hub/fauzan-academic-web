@@ -76,10 +76,10 @@ DB_PASSWORD=
 
 ADMIN_NAME="Dr. Fauzan Nur Ahmadi, S.Kom., M.Cs."
 ADMIN_EMAIL=email-anda@usu.ac.id
-ADMIN_PASSWORD=GantiDenganPasswordKuat#2026
+ADMIN_PASSWORD="GantiDenganPasswordKuat#2026"
 ```
 
-`ADMIN_EMAIL` dan `ADMIN_PASSWORD` dipakai untuk membuat akun Super Admin pertama. Gunakan password kuat milik Anda sendiri (minimal 8 karakter dengan huruf besar, huruf kecil, dan angka), jangan menyalin contoh di atas. Bila `ADMIN_PASSWORD` dibiarkan kosong, sistem membuat password acak dan menampilkannya **sekali** di Command Prompt saat seeder berjalan; catat password tersebut. Aplikasi sengaja tidak memiliki password bawaan agar tidak ada kredensial yang diketahui publik. Setelah akun dibuat, nilai `ADMIN_PASSWORD` di `.env` boleh dikosongkan kembali.
+`ADMIN_EMAIL` dan `ADMIN_PASSWORD` dipakai untuk membuat akun Super Admin pertama. Gunakan password kuat milik Anda sendiri (minimal 8 karakter dengan huruf besar, huruf kecil, dan angka), jangan menyalin contoh di atas. **Selalu apit password dengan tanda kutip ganda** bila memuat karakter `#`, spasi, atau `$`, karena tanpa tanda kutip karakter `#` dianggap awal komentar dan sisa password terpotong. Bila `ADMIN_PASSWORD` dibiarkan kosong, sistem membuat password acak dan menampilkannya **sekali** di Command Prompt saat seeder berjalan; catat password tersebut. Aplikasi sengaja tidak memiliki password bawaan agar tidak ada kredensial yang diketahui publik. Setelah akun dibuat, nilai `ADMIN_PASSWORD` di `.env` boleh dikosongkan kembali.
 
 ## 5. Menjalankan Migration dan Seeder
 
