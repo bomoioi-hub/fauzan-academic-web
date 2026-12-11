@@ -23,7 +23,7 @@ class MediaArticleTest extends TestCase
             ->assertSee('Koperasi Superholding')
             ->assertDontSee('Ketika Alat Sadap Disalahgunakan');
 
-        $this->get(route('home'))->assertOk()->assertSee('Tulisan di Media Massa');
+        $this->get(route('home'))->assertOk()->assertSee('Tulisan di media massa');
         $this->get(route('sitemap'))->assertOk()->assertSee(route('opinions.index'));
     }
 
