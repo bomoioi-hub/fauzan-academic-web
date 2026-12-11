@@ -23,10 +23,12 @@ class HomeController extends Controller
             'research' => ResearchProject::where('status', '!=', 'completed')->orderBy('sort_order')->take(3)->get(),
             'opinions' => MediaArticle::orderByDesc('is_featured')->orderByDesc('published_at')->take(4)->get(),
             'posts' => BlogPost::visible()->with('category')->latest('published_at')->take(3)->get(),
+            'shelfBooks' => Book::published()->latest('published_year')->take(5)->get(),
             'stats' => [
                 'books' => Book::published()->count(),
                 'publications' => Publication::count(),
-                'posts' => BlogPost::visible()->count(),
+                // "Tulisan" = artikel blog + opini di media massa
+                'writings' => BlogPost::visible()->count() + MediaArticle::count(),
             ],
         ]);
     }

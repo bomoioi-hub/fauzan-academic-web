@@ -1,25 +1,40 @@
 @extends('layouts.site')
 @section('content')
 {{-- ============ HERO ============ --}}
+@php
+    $heroPlace = $settings->get('home_hero_badge', $profile->institution);
+    $heroLead = rtrim((string) $profile->headline, ". ");
+@endphp
 <section class="hero">
     <div class="container">
         <div class="row align-items-center g-5 flex-column-reverse flex-lg-row">
             <div class="col-lg-7">
-                <span class="hero-badge reveal"><span class="dot"></span>{{ $settings->get('home_hero_badge', $profile->institution) }}</span>
+                <p class="hero-eyebrow reveal">@if($profile->position){{ $profile->position }}<span class="sep" aria-hidden="true">/</span>@endif{{ $heroPlace }}</p>
                 <h1 class="reveal">
                     {{ trim(($profile->front_title ? $profile->front_title . ' ' : '') . $profile->full_name) }}
-                    @if($profile->back_title)<span class="titles">{{ $profile->back_title }} · {{ $profile->position }}</span>@endif
+                    @if($profile->back_title)<span class="titles">{{ $profile->back_title }}</span>@endif
                 </h1>
-                <p class="lead-serif reveal" style="max-width: 620px">{{ $profile->headline }}</p>
-                <p class="text-muted reveal" style="max-width: 620px">{{ $profile->short_bio }}</p>
-                <div class="d-flex flex-wrap gap-2 mt-4 reveal">
-                    <a href="{{ route('about') }}" class="btn btn-brand"><i class="bi bi-person me-2"></i>Tentang Saya</a>
-                    <a href="{{ route('books.index') }}" class="btn btn-outline-brand"><i class="bi bi-book me-2"></i>Jelajahi Buku</a>
+                @if($heroLead)<p class="lead-serif reveal">{{ $heroLead }}</p>@endif
+                <p class="bio reveal">{{ $profile->short_bio }}</p>
+                <div class="hero-actions reveal">
+                    <a href="{{ route('about') }}" class="btn btn-brand">Tentang saya</a>
+                    <a href="{{ route('books.index') }}" class="btn btn-outline-brand"><i class="bi bi-book me-2" aria-hidden="true"></i>Jelajahi buku</a>
                 </div>
-                <div class="hero-stats reveal">
-                    <div><div class="num">{{ $stats['books'] }}</div><div class="lbl">E-Book</div></div>
-                    <div><div class="num">{{ $stats['publications'] }}</div><div class="lbl">Publikasi</div></div>
-                    <div><div class="num">{{ $stats['posts'] }}</div><div class="lbl">Artikel</div></div>
+                <div class="hero-shelf reveal">
+                    @if($shelfBooks->isNotEmpty())
+                        <a href="{{ route('books.index') }}" class="shelf-covers" aria-label="Lihat semua e-book">
+                            @foreach($shelfBooks as $b)
+                                <span class="spine">
+                                    @if($b->coverUrl())<img src="{{ $b->coverUrl() }}" alt="" decoding="async">@else<span class="ph">{{ $b->title }}</span>@endif
+                                </span>
+                            @endforeach
+                        </a>
+                    @endif
+                    <div class="hero-stats">
+                        <a href="{{ route('books.index') }}"><div class="num">{{ $stats['books'] }}</div><div class="lbl">E-book</div></a>
+                        <a href="{{ route('publications.index') }}"><div class="num">{{ $stats['publications'] }}</div><div class="lbl">Publikasi</div></a>
+                        <a href="{{ route('blog.index') }}"><div class="num">{{ $stats['writings'] }}</div><div class="lbl">Tulisan</div></a>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-5">
@@ -42,9 +57,8 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-5 reveal">
-                <span class="small-caps">Tentang Saya</span>
-                <h2 class="mt-2 mb-3">Riset, pengajaran, dan tulisan</h2>
-                <div class="divider-accent mb-4"></div>
+                <span class="small-caps sec-label">Tentang saya</span>
+                <h2 class="mt-2 mb-4">Riset, pengajaran, dan tulisan</h2>
                 <p class="text-muted">{{ $profile->short_bio }}</p>
                 <div class="mt-4">
                     <h6 class="mb-3">Bidang penelitian</h6>
@@ -56,7 +70,7 @@
                 <div class="row g-4">
                     <div class="col-md-6 reveal">
                         <div class="card-plain">
-                            <h6 class="mb-3"><i class="bi bi-mortarboard me-2 text-accent"></i>Pendidikan</h6>
+                            <h6 class="mb-3">Pendidikan</h6>
                             <div class="timeline">
                                 @forelse($profile->educations as $edu)
                                     <div class="timeline-item">
@@ -72,7 +86,7 @@
                     </div>
                     <div class="col-md-6 reveal">
                         <div class="card-plain">
-                            <h6 class="mb-3"><i class="bi bi-briefcase me-2 text-accent"></i>Pengalaman Akademik</h6>
+                            <h6 class="mb-3">Pengalaman akademik</h6>
                             <div class="timeline">
                                 @forelse($profile->experiences->take(4) as $exp)
                                     <div class="timeline-item">
@@ -89,7 +103,7 @@
                     @if($profile->skills->isNotEmpty())
                     <div class="col-12 reveal">
                         <div class="card-plain">
-                            <h6 class="mb-3"><i class="bi bi-stars me-2 text-accent"></i>Keahlian</h6>
+                            <h6 class="mb-3">Keahlian</h6>
                             <div class="row">
                                 @foreach($profile->skills as $skill)
                                     <div class="col-md-6">
@@ -115,8 +129,8 @@
     <div class="container">
         <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
             <div>
-                <span class="small-caps">Perpustakaan Digital</span>
-                <h2>Buku Unggulan</h2>
+                <span class="small-caps sec-label">Perpustakaan digital</span>
+                <h2>Buku unggulan</h2>
                 <p class="text-muted mb-0">Buku teks, monograf, buku populer, dan fiksi yang dapat dibaca anggota langsung di peramban.</p>
             </div>
             <a href="{{ route('books.index') }}" class="btn btn-outline-brand btn-sm">Semua buku <i class="bi bi-arrow-right ms-1"></i></a>
@@ -141,8 +155,8 @@
         <div class="row g-5">
             <div class="col-lg-7">
                 <div class="section-head reveal">
-                    <span class="small-caps">Publikasi Ilmiah</span>
-                    <h2>Research &amp; Publications</h2>
+                    <span class="small-caps sec-label">Publikasi ilmiah</span>
+                    <h2>Penelitian dan publikasi</h2>
                 </div>
                 @forelse($publications as $pub)
                     <div class="pub-item reveal">
@@ -161,7 +175,7 @@
                 <a href="{{ route('publications.index') }}" class="btn btn-outline-brand btn-sm mt-4">Semua publikasi <i class="bi bi-arrow-right ms-1"></i></a>
             </div>
             <div class="col-lg-5">
-                <div class="section-head reveal"><span class="small-caps">Sedang Dikerjakan</span><h2>Penelitian</h2></div>
+                <div class="section-head reveal"><span class="small-caps">Sedang dikerjakan</span><h2>Penelitian</h2></div>
                 @foreach($research as $r)
                     <div class="card-plain h-auto mb-3 reveal">
                         <div class="d-flex justify-content-between small text-muted mb-1"><span>{{ \App\Models\ResearchProject::KINDS[$r->kind] ?? '' }}</span><span>{{ $r->period() }}</span></div>
@@ -180,7 +194,7 @@
 <section class="section pb-0">
     <div class="container">
         <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
-            <div><span class="small-caps">Opini di Media</span><h2>Tulisan di Media Massa</h2></div>
+            <div><span class="small-caps sec-label">Opini di media</span><h2>Tulisan di media massa</h2></div>
             <a href="{{ route('opinions.index') }}" class="btn btn-outline-brand btn-sm">Semua opini <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-4">
@@ -204,7 +218,7 @@
 <section class="section">
     <div class="container">
         <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
-            <div><span class="small-caps">Blog</span><h2>Tulisan Terbaru</h2></div>
+            <div><span class="small-caps sec-label">Blog</span><h2>Tulisan terbaru</h2></div>
             <a href="{{ route('blog.index') }}" class="btn btn-outline-brand btn-sm">Semua artikel <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-4 g-lg-5">
@@ -221,7 +235,7 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-5 reveal">
-                <span class="small-caps">Kontak</span>
+                <span class="small-caps sec-label">Kontak</span>
                 <h2 class="mt-2">Mari berkolaborasi</h2>
                 <p class="text-muted">Undangan narasumber, kolaborasi riset, atau pertanyaan tentang buku — silakan kirim pesan.</p>
                 @include('site.partials.contact-info')
