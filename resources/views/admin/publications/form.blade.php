@@ -19,6 +19,8 @@
         <div class="col-md-4"><label class="form-label">Nomor (issue)</label><input name="issue" value="{{ old('issue', $item->issue) }}" class="form-control"></div>
         <div class="col-md-4"><label class="form-label">Halaman</label><input name="pages" value="{{ old('pages', $item->pages) }}" class="form-control" placeholder="101–118"></div>
         <div class="col-md-6"><label class="form-label">DOI</label><input name="doi" value="{{ old('doi', $item->doi) }}" class="form-control @error('doi') is-invalid @enderror" placeholder="10.1016/j.eswa.2025.123456">@error('doi')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+        <div class="col-md-6"><label class="form-label">ISBN <span class="small text-muted">(buku/bab buku)</span></label><input name="isbn" value="{{ old('isbn', $item->isbn) }}" class="form-control @error('isbn') is-invalid @enderror" placeholder="9786238321728">@error('isbn')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+        <div class="col-md-6"><label class="form-label">Editor <span class="small text-muted">(format APA, mis. F. N. Ahmadi & V. Sitepu)</span></label><input name="editors" value="{{ old('editors', $item->editors) }}" class="form-control"></div>
         <div class="col-md-6"><label class="form-label">URL publikasi</label><input type="url" name="url" value="{{ old('url', $item->url) }}" class="form-control @error('url') is-invalid @enderror" placeholder="https://">@error('url')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
         <div class="col-12"><label class="form-label">Abstrak</label><textarea name="abstract" rows="5" class="form-control">{{ old('abstract', $item->abstract) }}</textarea></div>
     </div>

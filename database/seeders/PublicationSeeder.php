@@ -57,6 +57,27 @@ class PublicationSeeder extends Seeder
         ];
     }
 
+    /**
+     * Buku dan bab buku dari tab Books SINTA. Nama ditulis sesuai yang tercatat
+     * di SINTA/ISBN untuk tiap buku ("Ahmadi, F. N." atau "Nurahmadi, F.").
+     * [judul, penulis, editor, jenis, judul buku induk, penerbit, kategori SINTA, tahun, isbn]
+     */
+    public static function books(): array
+    {
+        return [
+            ['Filsafat Barat & Islam: Dari Logika Aristoteles sampai AI Ethics', 'Ahmadi, F. N., Efendi, S., & Iqbal, M.', null, 'book', null, 'CV. Pustakaki Press', 'Buku Ajar', 2026, '9786238321728'],
+            ['Leveraging UAV and Geospatial Technologies to Monitor Agricultural P… (judul bab lengkap menyusul)', 'Nurahmadi, F., dkk.', null, 'book_chapter', 'Resilient Landscapes and Livelihoods: Multidisciplinary Approaches to Achieving the SDGs in Tropical Regions', 'Nova Science Publishers', 'Buku Referensi', 2026, '9798901343197'],
+            ['Meta Optimasi: Evolusi Kesadaran Algoritmik menuju Efisiensi tanpa Batas', 'Nurahmadi, F.', null, 'book', null, 'CV. Taqaddum Press', 'Buku Monograf', 2025, '9786349625340'],
+            ['Mengurai UU ITE melalui Lensa Sistem Informasi', 'Nurahmadi, F.', null, 'book', null, 'Nusa Skill Profesi', 'Buku Referensi', 2024, '9786231011190'],
+            ['Seni Berdiskusi dan Bernegosiasi', 'Nurahmadi, F.', null, 'book', null, 'PT. Tri Selaras Cendekia', 'Buku Referensi', 2023, '9786230962493'],
+            ['Kagama Sumut 2015–2017: Dari Bulaksumur untuk Sumatera Utara', 'Rimbananto, Siswoyo, B., & Abbas, W.', 'R. Doni & F. N. Ahmadi', 'book', null, 'Puspantara', null, 2017, '9786026026699'],
+            ['Jaringan Komputer dan Pengenalan MikroTik-OS', 'Ahmadi, F. N.', 'V. Sitepu', 'book', null, 'Puspantara', null, 2016, '9786027363427'],
+            ['Mengenal Bitcoin dan Cryptocurrency', 'Wijaya, D. A.', 'F. Nurahmadi & V. Sitepu', 'book', null, 'Puspantara', null, 2016, '9786027363441'],
+            ['Bitcoin Tingkat Lanjut', 'Wijaya, D. A.', 'F. N. Ahmadi & V. Sitepu', 'book', null, 'Puspantara', null, 2016, '9786026026613'],
+            ['Politik Hukum dalam Sistem Ketatanegaraan Indonesia', 'Nasution, M.', 'F. N. Ahmadi', 'book', null, 'Puspantara', 'Buku Referensi', 2015, '9786027363403'],
+        ];
+    }
+
     public function run(): void
     {
         Publication::withTrashed()->where('title', 'like', '%(contoh)')->forceDelete();
@@ -65,6 +86,15 @@ class PublicationSeeder extends Seeder
             $item = Publication::withTrashed()->updateOrCreate(['title' => $title], compact(
                 'authors', 'type', 'venue', 'publisher', 'indexing', 'year', 'volume', 'issue', 'pages', 'doi', 'url'
             ) + ['is_featured' => $featured]);
+            if ($item->trashed()) {
+                $item->restore();
+            }
+        }
+
+        foreach (self::books() as [$title, $authors, $editors, $type, $venue, $publisher, $indexing, $year, $isbn]) {
+            $item = Publication::withTrashed()->updateOrCreate(['title' => $title], compact(
+                'authors', 'editors', 'type', 'venue', 'publisher', 'indexing', 'year', 'isbn'
+            ) + ['is_featured' => false]);
             if ($item->trashed()) {
                 $item->restore();
             }

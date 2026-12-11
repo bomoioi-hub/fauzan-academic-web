@@ -59,10 +59,12 @@ class PublicationController extends Controller
             'issue' => ['nullable', 'string', 'max:50'],
             'pages' => ['nullable', 'string', 'max:50'],
             'doi' => ['nullable', 'string', 'max:191', 'regex:#^(https?://(dx\.)?doi\.org/)?10\.\d{4,9}/\S+$#i'],
+            'isbn' => ['nullable', 'string', 'max:20', 'regex:/^(97[89])?[0-9\- ]{9,16}[0-9Xx]$/'],
+            'editors' => ['nullable', 'string', 'max:191'],
             'url' => ['nullable', 'url:http,https', 'max:500'],
             'abstract' => ['nullable', 'string', 'max:5000'],
             'is_featured' => ['nullable', 'boolean'],
-        ], ['doi.regex' => 'Format DOI tidak valid. Contoh: 10.1016/j.eswa.2025.123456']);
+        ], ['doi.regex' => 'Format DOI tidak valid. Contoh: 10.1016/j.eswa.2025.123456', 'isbn.regex' => 'Format ISBN tidak valid. Contoh: 978-623-8321-72-8']);
         $data['is_featured'] = $request->boolean('is_featured');
         return $data;
     }
