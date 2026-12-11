@@ -26,7 +26,18 @@ class SeoController extends Controller
             foreach (BlogPost::visible()->get(['slug', 'updated_at']) as $p) {
                 $urls[] = ['loc' => route('blog.show', $p), 'lastmod' => $p->updated_at->toAtomString(), 'priority' => '0.6'];
             }
-            return view('site.sitemap', compact('urls'))->render();
+            // Disusun langsung (tanpa Blade): pada server dengan short_open_tag=On,
+            // teks "<?xml" di template dibaca sebagai tag pembuka PHP.
+            $xml = '<' . '?xml version="1.0" encoding="UTF-8"?' . '>' . "\n"
+                . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+            foreach ($urls as $u) {
+                $xml .= "  <url>\n    <loc>" . htmlspecialchars($u['loc'], ENT_XML1) . "</loc>\n";
+                if (! empty($u['lastmod'])) {
+                    $xml .= '    <lastmod>' . $u['lastmod'] . "</lastmod>\n";
+                }
+                $xml .= '    <priority>' . $u['priority'] . "</priority>\n  </url>\n";
+            }
+            return $xml . "</urlset>\n";
         });
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
