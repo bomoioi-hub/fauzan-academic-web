@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             SuperAdminSeeder::class,
             SettingSeeder::class,
             MediaArticleSeeder::class, // konten asli, bukan data demo
+            PublicationSeeder::class,  // publikasi asli dari SINTA/Crossref; mencegah publikasi contoh dibuat
         ]);
 
         // Data demonstrasi: lewati dengan SEED_DEMO=false di .env untuk instalasi produksi yang bersih.
