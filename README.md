@@ -1,6 +1,6 @@
 # Fauzan Academic Web
 
-Website profil akademik, perpustakaan e-book digital, publikasi ilmiah, dan blog pribadi dalam satu platform yang dapat dikelola sendiri tanpa pengetahuan pemrograman. Dibangun untuk **Dr. Fauzan Nur Ahmadi, S.Kom., M.Cs.** (Universitas Sumatera Utara), dan dapat dipakai akademisi lain karena seluruh identitas (nama, gelar, foto, logo, warna, tautan akademik) disimpan di database dan diubah melalui dashboard, bukan di kode sumber.
+Website profil akademik, perpustakaan e-book digital, publikasi ilmiah, dan blog pribadi dalam satu platform yang dapat dikelola sendiri tanpa. Dibangun untuk **Dr. Fauzan Nur Ahmadi, S.Kom., M.Cs.** (Universitas Sumatera Utara), dan dapat dipakai akademisi lain karena seluruh identitas (nama, gelar, foto, logo, warna, tautan akademik) disimpan di database dan diubah melalui dashboard, bukan di kode sumber.
 
 ![Beranda](docs/screenshots/01-beranda.jpg)
 
