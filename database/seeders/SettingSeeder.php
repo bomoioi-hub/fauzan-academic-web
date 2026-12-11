@@ -49,6 +49,7 @@ class SettingSeeder extends Seeder
         // Beranda
         'home_show_books' => ['1', 'boolean', 'home', 'Tampilkan buku unggulan'],
         'home_show_publications' => ['1', 'boolean', 'home', 'Tampilkan publikasi'],
+        'home_show_media' => ['1', 'boolean', 'home', 'Tampilkan artikel opini di media'],
         'home_show_blog' => ['1', 'boolean', 'home', 'Tampilkan artikel terbaru'],
         'home_hero_badge' => ['Universitas Sumatera Utara', 'text', 'home', 'Label kecil di atas nama'],
     ];

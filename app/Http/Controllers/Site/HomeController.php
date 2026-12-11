@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
 use App\Models\Book;
+use App\Models\MediaArticle;
 use App\Models\Profile;
 use App\Models\Publication;
 use App\Models\ResearchProject;
@@ -20,6 +21,7 @@ class HomeController extends Controller
             'featuredBooks' => Book::published()->with('categories')->where('is_featured', true)->latest('published_year')->take(4)->get(),
             'publications' => Publication::orderByDesc('is_featured')->orderByDesc('year')->take(4)->get(),
             'research' => ResearchProject::where('status', '!=', 'completed')->orderBy('sort_order')->take(3)->get(),
+            'opinions' => MediaArticle::orderByDesc('is_featured')->orderByDesc('published_at')->take(4)->get(),
             'posts' => BlogPost::visible()->with('category')->latest('published_at')->take(3)->get(),
             'stats' => [
                 'books' => Book::published()->count(),

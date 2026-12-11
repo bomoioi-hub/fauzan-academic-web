@@ -19,6 +19,7 @@
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">Tentang</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('books.*') ? 'active' : '' }}" href="{{ route('books.index') }}">E-Book</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('publications.*') ? 'active' : '' }}" href="{{ route('publications.index') }}">Publikasi</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('opinions.*') ? 'active' : '' }}" href="{{ route('opinions.index') }}">Opini</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('blog.*') ? 'active' : '' }}" href="{{ route('blog.index') }}">Blog</a></li>
                 <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Kontak</a></li>
             </ul>
@@ -74,6 +75,7 @@
                     <li><a href="{{ route('about') }}">Tentang Saya</a></li>
                     <li><a href="{{ route('books.index') }}">E-Book</a></li>
                     <li><a href="{{ route('publications.index') }}">Publikasi</a></li>
+                    <li><a href="{{ route('opinions.index') }}">Opini di Media</a></li>
                     <li><a href="{{ route('blog.index') }}">Blog</a></li>
                 </ul>
             </div>

@@ -175,6 +175,30 @@
 </section>
 @endif
 
+{{-- ============ OPINI DI MEDIA ============ --}}
+@if($settings->bool('home_show_media', true) && $opinions->isNotEmpty())
+<section class="section pb-0">
+    <div class="container">
+        <div class="section-head d-flex flex-wrap justify-content-between align-items-end gap-3 reveal">
+            <div><span class="small-caps">Opini di Media</span><h2>Tulisan di Media Massa</h2></div>
+            <a href="{{ route('opinions.index') }}" class="btn btn-outline-brand btn-sm">Semua opini <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach($opinions as $a)
+                <div class="col-md-6 col-lg-3 reveal">
+                    <a href="{{ $a->url }}" target="_blank" rel="noopener" class="card-plain d-flex flex-column text-reset text-decoration-none">
+                        <div class="small text-muted mb-2"><i class="bi bi-newspaper me-1"></i>{{ $a->outlet }} · {{ $a->dateLabel() }}</div>
+                        <h3 class="serif fs-6 fw-semibold mb-2">{{ $a->title }}</h3>
+                        <p class="small text-muted mb-3">{{ \Illuminate\Support\Str::limit($a->summary, 120) }}</p>
+                        <span class="small fw-semibold mt-auto">Baca artikel <i class="bi bi-box-arrow-up-right"></i></span>
+                    </a>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- ============ BLOG ============ --}}
 @if($settings->bool('home_show_blog', true) && $posts->isNotEmpty())
 <section class="section">

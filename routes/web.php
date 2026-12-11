@@ -15,6 +15,7 @@ Route::middleware('track')->group(function () {
     Route::get('/', [Site\HomeController::class, 'index'])->name('home');
     Route::get('/about', [Site\HomeController::class, 'about'])->name('about');
     Route::get('/publications', [Site\PublicationController::class, 'index'])->name('publications.index');
+    Route::get('/opini', [Site\MediaArticleController::class, 'index'])->name('opinions.index');
     Route::get('/books', [Site\BookController::class, 'index'])->name('books.index');
     Route::get('/books/{book}', [Site\BookController::class, 'show'])->name('books.show');
     Route::get('/blog', [Site\BlogController::class, 'index'])->name('blog.index');
@@ -114,6 +115,7 @@ Route::middleware(['auth', 'role:super_admin'])->prefix('admin')->name('admin.')
 
     Route::middleware('permission:publications.manage')->group(function () {
         Route::resource('publications', Admin\PublicationController::class)->except('show');
+        Route::resource('media-articles', Admin\MediaArticleController::class)->except('show');
         Route::resource('research', Admin\ResearchProjectController::class)->except('show')->parameters(['research' => 'research']);
     });
 

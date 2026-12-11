@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             SuperAdminSeeder::class,
             SettingSeeder::class,
+            MediaArticleSeeder::class, // konten asli, bukan data demo
         ]);
 
         // Data demonstrasi: lewati dengan SEED_DEMO=false di .env untuk instalasi produksi yang bersih.

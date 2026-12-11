@@ -21,6 +21,7 @@
             ['admin.blog-categories.index', 'bi-folder2', 'Kategori Artikel', 'admin.blog-categories.*'],
             ['admin.blog-tags.index', 'bi-hash', 'Tag Artikel', 'admin.blog-tags.*'],
             ['admin.publications.index', 'bi-file-earmark-text', 'Publikasi', 'admin.publications.*'],
+            ['admin.media-articles.index', 'bi-newspaper', 'Opini di Media', 'admin.media-articles.*'],
             ['admin.research.index', 'bi-kanban', 'Penelitian & Proyek', 'admin.research.*'],
         ]],
         ['Profil & Situs', [
