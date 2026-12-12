@@ -51,7 +51,7 @@ class RegisterController extends Controller
         $request->session()->regenerate();
 
         return $user->hasVerifiedEmail()
-            ? redirect()->route('member.dashboard')->with('success', 'Selamat datang! Akun Anda berhasil dibuat.')
+            ? redirect()->route('member.dashboard')->with('success', __('Selamat datang! Akun Anda berhasil dibuat.'))
             : redirect()->route('verification.notice');
     }
 }

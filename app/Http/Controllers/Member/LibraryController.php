@@ -36,11 +36,11 @@ class LibraryController extends Controller
         $existing = $user->bookmarks()->where('book_id', $book->id)->first();
         if ($existing) {
             $existing->delete();
-            $msg = 'Buku dihapus dari favorit.';
+            $msg = __('Buku dihapus dari favorit.');
             $state = false;
         } else {
             $user->bookmarks()->create(['book_id' => $book->id]);
-            $msg = 'Buku ditambahkan ke favorit.';
+            $msg = __('Buku ditambahkan ke favorit.');
             $state = true;
         }
 

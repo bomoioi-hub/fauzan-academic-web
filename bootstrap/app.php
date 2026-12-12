@@ -19,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'track' => \App\Http\Middleware\TrackVisit::class,
         ]);
         $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\SecurityHeaders::class,
             \App\Http\Middleware\EnsureUserIsActive::class,
         ]);

@@ -24,7 +24,7 @@ class VerificationController extends Controller
             $user->markEmailAsVerified();
             event(new Verified($user));
         }
-        return redirect()->route('member.dashboard')->with('success', 'Email berhasil diverifikasi. Selamat membaca!');
+        return redirect()->route('member.dashboard')->with('success', __('Email berhasil diverifikasi. Selamat membaca!'));
     }
 
     public function send(Request $request)
@@ -33,6 +33,6 @@ class VerificationController extends Controller
             return redirect()->route('member.dashboard');
         }
         $request->user()->sendEmailVerificationNotification();
-        return back()->with('success', 'Tautan verifikasi baru telah dikirim ke email Anda.');
+        return back()->with('success', __('Tautan verifikasi baru telah dikirim ke email Anda.'));
     }
 }

@@ -28,20 +28,20 @@ class LoginController extends Controller
         $key = 'login-fail:' . strtolower($credentials['email']) . '|' . $request->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
             $minutes = ceil(RateLimiter::availableIn($key) / 60);
-            throw ValidationException::withMessages(['email' => "Terlalu banyak percobaan login. Coba lagi dalam {$minutes} menit."]);
+            throw ValidationException::withMessages(['email' => __('Terlalu banyak percobaan login. Coba lagi dalam :n menit.', ['n' => $minutes])]);
         }
 
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($key, 15 * 60);
             AuditLogger::log('auth.failed', 'Login gagal untuk ' . $credentials['email'], properties: ['email' => $credentials['email']]);
-            throw ValidationException::withMessages(['email' => 'Email atau password tidak sesuai.']);
+            throw ValidationException::withMessages(['email' => __('Email atau password tidak sesuai.')]);
         }
 
         /** @var User $user */
         $user = Auth::user();
         if (! $user->isActive()) {
             Auth::logout();
-            throw ValidationException::withMessages(['email' => 'Akun Anda dinonaktifkan. Hubungi administrator.']);
+            throw ValidationException::withMessages(['email' => __('Akun Anda dinonaktifkan. Hubungi administrator.')]);
         }
 
         RateLimiter::clear($key);

@@ -22,7 +22,7 @@ class PasswordResetController extends Controller
         $request->validate(['email' => ['required', 'email']]);
         Password::sendResetLink($request->only('email'));
         // Pesan selalu sama agar tidak membocorkan email mana yang terdaftar.
-        return back()->with('success', 'Jika email tersebut terdaftar, tautan reset password telah dikirim. Periksa kotak masuk Anda.');
+        return back()->with('success', __('Jika email tersebut terdaftar, tautan reset password telah dikirim. Periksa kotak masuk Anda.'));
     }
 
     public function reset(Request $request, string $token)
@@ -45,7 +45,7 @@ class PasswordResetController extends Controller
         });
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('login')->with('success', 'Password berhasil diatur ulang. Silakan masuk.')
-            : back()->withErrors(['email' => 'Tautan reset tidak valid atau sudah kedaluwarsa.']);
+            ? redirect()->route('login')->with('success', __('Password berhasil diatur ulang. Silakan masuk.'))
+            : back()->withErrors(['email' => __('Tautan reset tidak valid atau sudah kedaluwarsa.')]);
     }
 }

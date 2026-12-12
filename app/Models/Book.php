@@ -61,8 +61,8 @@ class Book extends Model
         return $this->status === 'published' && $this->availability === 'available' && $this->hasFile();
     }
 
-    public function accessLabel(): string { return self::ACCESS_MODES[$this->access_mode] ?? $this->access_mode; }
-    public function availabilityLabel(): string { return self::AVAILABILITY[$this->availability] ?? $this->availability; }
+    public function accessLabel(): string { return __(self::ACCESS_MODES[$this->access_mode] ?? $this->access_mode); }
+    public function availabilityLabel(): string { return __(self::AVAILABILITY[$this->availability] ?? $this->availability); }
 
     public function readableFileSize(): string
     {

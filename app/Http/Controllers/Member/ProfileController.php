@@ -46,7 +46,7 @@ class ProfileController extends Controller
         }
         AuditLogger::log('profile.updated', 'Memperbarui profil akun', $user);
 
-        return back()->with('success', $emailChanged ? 'Profil disimpan. Verifikasi email baru Anda melalui tautan yang dikirim.' : 'Profil berhasil diperbarui.');
+        return back()->with('success', $emailChanged ? __('Profil disimpan. Verifikasi email baru Anda melalui tautan yang dikirim.') : __('Profil berhasil diperbarui.'));
     }
 
     public function password(Request $request)
@@ -59,7 +59,7 @@ class ProfileController extends Controller
         $request->user()->update(['password' => Hash::make($request->password)]);
         AuditLogger::log('auth.password_changed', 'Mengubah password', $request->user());
 
-        return back()->with('success', 'Password berhasil diubah.');
+        return back()->with('success', __('Password berhasil diubah.'));
     }
 
     public function removeAvatar(Request $request, ImageService $images)
@@ -67,6 +67,6 @@ class ProfileController extends Controller
         $user = $request->user();
         $images->delete($user->avatar_path);
         $user->update(['avatar_path' => null]);
-        return back()->with('success', 'Foto profil dihapus.');
+        return back()->with('success', __('Foto profil dihapus.'));
     }
 }

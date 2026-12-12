@@ -12,5 +12,5 @@
     </div>
     <h3><a href="{{ route('blog.show', $post) }}">{{ $post->title }}</a></h3>
     <p class="text-muted mb-2" style="font-size:.95rem">{{ \Illuminate\Support\Str::limit($post->excerpt, 140) }}</p>
-    <div class="post-meta"><span><i class="bi bi-calendar3 me-1"></i>{{ tgl($post->published_at) }}</span><span><i class="bi bi-clock me-1"></i>{{ $post->reading_minutes }} menit baca</span></div>
+    <div class="post-meta"><span><i class="bi bi-calendar3 me-1"></i>{{ tgl($post->published_at) }}</span><span><i class="bi bi-clock me-1"></i>{{ __(':n menit baca', ['n' => $post->reading_minutes]) }}</span></div>
 </article>

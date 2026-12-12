@@ -43,6 +43,6 @@ class ContactController extends Controller
             }
         }
 
-        return redirect()->to(url()->previous() . '#contact-form')->with('success', 'Terima kasih, pesan Anda telah terkirim. Saya akan membalas melalui email.');
+        return redirect()->to(url()->previous() . '#contact-form')->with('success', __('Terima kasih, pesan Anda telah terkirim. Saya akan membalas melalui email.'));
     }
 }

@@ -51,7 +51,7 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         btn.querySelector('.bi').className = 'bi ' + (data.favorite ? 'bi-heart-fill text-danger' : 'bi-heart');
-        btn.querySelector('.lbl').textContent = data.favorite ? 'Favorit' : 'Tambah ke Favorit';
+        btn.querySelector('.lbl').textContent = data.favorite ? (f.dataset.on || 'Favorit') : (f.dataset.off || 'Tambah ke Favorit');
       } catch (e) { f.submit(); }
       btn.disabled = false;
     });

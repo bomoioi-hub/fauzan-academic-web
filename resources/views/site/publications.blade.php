@@ -1,11 +1,11 @@
 @extends('layouts.site')
-@section('title', 'Publikasi & Penelitian')
+@section('title', __('Publikasi & Penelitian'))
 @section('content')
 <header class="page-header">
     <div class="container">
-        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}">Beranda</a></li><li class="breadcrumb-item active">Publikasi</li></ol></nav>
-        <h1>Publikasi &amp; Penelitian</h1>
-        <p class="text-muted mb-0">Artikel jurnal, prosiding, bab buku, dan proyek penelitian.</p>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('Beranda') }}</a></li><li class="breadcrumb-item active">{{ __('Publikasi') }}</li></ol></nav>
+        <h1>{{ __('Publikasi & Penelitian') }}</h1>
+        <p class="text-muted mb-0">{{ __('Artikel jurnal, prosiding, bab buku, dan proyek penelitian.') }}</p>
     </div>
 </header>
 <section class="section-sm">
@@ -13,13 +13,13 @@
         <div class="row g-5">
             <div class="col-lg-8">
                 <form class="d-flex flex-column flex-md-row gap-3 mb-4" method="GET">
-                    <div class="search-box flex-grow-1"><i class="bi bi-search"></i><input type="search" name="q" value="{{ $q }}" class="form-control" placeholder="Cari judul, penulis, atau jurnal…"></div>
+                    <div class="search-box flex-grow-1"><i class="bi bi-search"></i><input type="search" name="q" value="{{ $q }}" class="form-control" placeholder="{{ __('Cari judul, penulis, atau jurnal…') }}"></div>
                     @if($type)<input type="hidden" name="type" value="{{ $type }}">@endif
                 </form>
                 <div class="filter-pills mb-4">
-                    <a href="{{ route('publications.index', array_filter(['q' => $q])) }}" class="{{ ! $type ? 'active' : '' }}">Semua</a>
+                    <a href="{{ route('publications.index', array_filter(['q' => $q])) }}" class="{{ ! $type ? 'active' : '' }}">{{ __('Semua') }}</a>
                     @foreach(\App\Models\Publication::TYPES as $k => $label)
-                        <a href="{{ route('publications.index', array_filter(['type' => $k, 'q' => $q])) }}" class="{{ $type === $k ? 'active' : '' }}">{{ $label }}</a>
+                        <a href="{{ route('publications.index', array_filter(['type' => $k, 'q' => $q])) }}" class="{{ $type === $k ? 'active' : '' }}">{{ __($label) }}</a>
                     @endforeach
                 </div>
                 @forelse($grouped as $year => $items)
@@ -36,8 +36,8 @@
                                     <div class="small text-muted mt-1">{!! $pub->apaCitation() !!}</div>
                                     <div class="d-flex gap-3 mt-2 small">
                                         @if($pub->doiUrl())<a href="{{ $pub->doiUrl() }}" target="_blank" rel="noopener"><i class="bi bi-link-45deg"></i> DOI</a>@endif
-                                        @if($pub->url)<a href="{{ $pub->url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Tautan</a>@endif
-                                        @if($pub->abstract)<a data-bs-toggle="collapse" href="#abs-{{ $pub->id }}" role="button"><i class="bi bi-text-paragraph"></i> Abstrak</a>@endif
+                                        @if($pub->url)<a href="{{ $pub->url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> {{ __('Tautan') }}</a>@endif
+                                        @if($pub->abstract)<a data-bs-toggle="collapse" href="#abs-{{ $pub->id }}" role="button"><i class="bi bi-text-paragraph"></i> {{ __('Abstrak') }}</a>@endif
                                     </div>
                                     @if($pub->abstract)<div class="collapse" id="abs-{{ $pub->id }}"><p class="small text-muted mt-2 mb-0">{{ $pub->abstract }}</p></div>@endif
                                 </div>
@@ -45,15 +45,15 @@
                         </div>
                     </div>
                 @empty
-                    <p class="text-muted">Tidak ada publikasi yang cocok.</p>
+                    <p class="text-muted">{{ __('Tidak ada publikasi yang cocok.') }}</p>
                 @endforelse
                 {{ $publications->links() }}
             </div>
             <aside class="col-lg-4">
-                <h2 class="h4 mb-3">Penelitian &amp; Proyek</h2>
+                <h2 class="h4 mb-3">{{ __('Penelitian & Proyek') }}</h2>
                 @foreach($research as $r)
                     <div class="card-plain h-auto mb-3">
-                        <div class="d-flex justify-content-between small text-muted mb-1"><span>{{ \App\Models\ResearchProject::STATUSES[$r->status] ?? '' }}</span><span>{{ $r->period() }}</span></div>
+                        <div class="d-flex justify-content-between small text-muted mb-1"><span>{{ __(\App\Models\ResearchProject::STATUSES[$r->status] ?? '') }}</span><span>{{ $r->period() }}</span></div>
                         <h6 class="serif fs-6 fw-semibold">{{ $r->title }}</h6>
                         <p class="small text-muted mb-0">{{ \Illuminate\Support\Str::limit($r->description, 160) }}</p>
                     </div>

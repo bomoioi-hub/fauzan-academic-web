@@ -20,11 +20,15 @@ class SettingController extends Controller
         'seo' => ['SEO', 'bi-search'],
         'home' => ['Beranda', 'bi-house'],
         'security' => ['Keanggotaan & Privasi', 'bi-shield-lock'],
+        'english' => ['Versi bahasa Inggris', 'bi-translate'],
     ];
 
     public function edit(Request $request)
     {
         $tab = array_key_exists($request->query('tab'), self::GROUPS) ? $request->query('tab') : 'identity';
+        if ($tab === 'english') {
+            $this->ensureEnglishSettings();
+        }
         return view('admin.settings', [
             'groups' => self::GROUPS,
             'tab' => $tab,
@@ -35,6 +39,9 @@ class SettingController extends Controller
     public function update(Request $request, SettingService $settings, ImageService $images)
     {
         $tab = $request->input('_tab', 'identity');
+        if ($tab === 'english') {
+            $this->ensureEnglishSettings();
+        }
         $items = WebsiteSetting::where('group', $tab)->get()->keyBy('key');
 
         $rules = [];
@@ -89,5 +96,28 @@ class SettingController extends Controller
         $settings->flush();
         AuditLogger::log('settings.updated', 'Menghapus gambar pengaturan: ' . $key);
         return back()->with('success', 'Gambar dihapus.');
+    }
+
+    /**
+     * Membuat baris pengaturan versi bahasa Inggris bila belum ada (tanpa migrasi),
+     * diisi teks bawaan dari english_defaults(). Baris yang sudah ada tidak diubah.
+     */
+    private function ensureEnglishSettings(): void
+    {
+        $created = false;
+        $order = 0;
+        foreach (english_defaults() as $key => [$value, $type, $label]) {
+            $row = WebsiteSetting::firstOrCreate(['key' => $key], [
+                'value' => $value,
+                'type' => $type,
+                'group' => 'english',
+                'label' => $label,
+                'sort_order' => ++$order,
+            ]);
+            $created = $created || $row->wasRecentlyCreated;
+        }
+        if ($created) {
+            app(SettingService::class)->flush();
+        }
     }
 }
