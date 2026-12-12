@@ -20,10 +20,10 @@ class MediaArticle extends Model
 
     protected $casts = ['published_at' => 'date', 'is_featured' => 'boolean'];
 
-    public function topicLabel(): string { return self::TOPICS[$this->topic] ?? $this->topic; }
+    public function topicLabel(): string { return __(self::TOPICS[$this->topic] ?? $this->topic); }
 
     /** Tanggal gaya Indonesia, mis. "7 November 2026". */
-    public function dateLabel(): string { return $this->published_at?->copy()->locale('id')->translatedFormat('j F Y') ?? ''; }
+    public function dateLabel(): string { return $this->published_at?->copy()->locale(app()->getLocale())->translatedFormat('j F Y') ?? ''; }
 
     /** Sitasi APA 7 untuk artikel surat kabar daring. */
     public function apaCitation(string $owner = 'Ahmadi, F. N.'): string

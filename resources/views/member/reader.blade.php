@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="id">
+<html lang="{{ app()->getLocale() }}">
 <head>
     @include('partials.head-assets')
-    <title>{{ $isPreview ? 'Pratinjau: ' : '' }}{{ $book->title }} — {{ $settings->get('site_name') }}</title>
+    <title>{{ $isPreview ? __('Pratinjau') . ': ' : '' }}{{ $book->title }} — {{ $settings->get('site_name') }}</title>
     <meta name="robots" content="noindex, nofollow">
     <style>
         html, body { height: 100%; }
@@ -50,39 +50,39 @@
 </head>
 <body oncontextmenu="return false">
 <div class="rd-bar">
-    <a href="{{ route('books.show', $book) }}" class="rd-btn" title="Kembali ke detail buku" aria-label="Kembali"><i class="bi bi-arrow-left"></i></a>
-    <button class="rd-btn" id="btnSide" title="Daftar halaman" aria-label="Daftar halaman"><i class="bi bi-layout-sidebar"></i></button>
-    <span class="title ms-1">{{ $book->title }} @if($isPreview)<span class="badge text-bg-warning ms-1">Pratinjau</span>@endif</span>
+    <a href="{{ route('books.show', $book) }}" class="rd-btn" title="{{ __('Kembali ke detail buku') }}" aria-label="{{ __('Kembali') }}"><i class="bi bi-arrow-left"></i></a>
+    <button class="rd-btn" id="btnSide" title="{{ __('Daftar halaman') }}" aria-label="{{ __('Daftar halaman') }}"><i class="bi bi-layout-sidebar"></i></button>
+    <span class="title ms-1">{{ $book->title }} @if($isPreview)<span class="badge text-bg-warning ms-1">{{ __('Pratinjau') }}</span>@endif</span>
     <div class="mx-auto d-flex align-items-center gap-1">
-        <button class="rd-btn" id="btnPrev" title="Halaman sebelumnya (←)"><i class="bi bi-chevron-up"></i></button>
-        <input class="rd-page" id="pageInput" type="number" min="1" value="1" aria-label="Nomor halaman">
+        <button class="rd-btn" id="btnPrev" title="{{ __('Halaman sebelumnya (←)') }}"><i class="bi bi-chevron-up"></i></button>
+        <input class="rd-page" id="pageInput" type="number" min="1" value="1" aria-label="{{ __('Nomor halaman') }}">
         <span class="small text-muted">/ <span id="pageCount">–</span></span>
-        <button class="rd-btn" id="btnNext" title="Halaman berikutnya (→)"><i class="bi bi-chevron-down"></i></button>
+        <button class="rd-btn" id="btnNext" title="{{ __('Halaman berikutnya (→)') }}"><i class="bi bi-chevron-down"></i></button>
         <span class="mx-2 hide-sm" style="width:1px;height:24px;background:var(--line)"></span>
-        <button class="rd-btn" id="btnZoomOut" title="Perkecil (-)"><i class="bi bi-zoom-out"></i></button>
+        <button class="rd-btn" id="btnZoomOut" title="{{ __('Perkecil (-)') }}"><i class="bi bi-zoom-out"></i></button>
         <span class="rd-zoom hide-sm" id="zoomLabel">100%</span>
-        <button class="rd-btn" id="btnZoomIn" title="Perbesar (+)"><i class="bi bi-zoom-in"></i></button>
-        <button class="rd-btn hide-sm" id="btnFit" title="Sesuaikan lebar"><i class="bi bi-arrows-angle-expand"></i></button>
+        <button class="rd-btn" id="btnZoomIn" title="{{ __('Perbesar (+)') }}"><i class="bi bi-zoom-in"></i></button>
+        <button class="rd-btn hide-sm" id="btnFit" title="{{ __('Sesuaikan lebar') }}"><i class="bi bi-arrows-angle-expand"></i></button>
     </div>
-    <button class="rd-btn" id="btnSearch" title="Cari teks (Ctrl+F)"><i class="bi bi-search"></i></button>
-    @if($canDownload)<a class="rd-btn" href="{{ route('reader.download', $book) }}" title="Unduh PDF"><i class="bi bi-download"></i></a>@endif
-    <button class="rd-btn" id="btnFull" title="Layar penuh (F)"><i class="bi bi-fullscreen"></i></button>
+    <button class="rd-btn" id="btnSearch" title="{{ __('Cari teks (Ctrl+F)') }}"><i class="bi bi-search"></i></button>
+    @if($canDownload)<a class="rd-btn" href="{{ route('reader.download', $book) }}" title="{{ __('Unduh PDF') }}"><i class="bi bi-download"></i></a>@endif
+    <button class="rd-btn" id="btnFull" title="{{ __('Layar penuh (F)') }}"><i class="bi bi-fullscreen"></i></button>
 </div>
 <div class="rd-main">
     <aside class="rd-side" id="side">
-        <div class="tabs"><button class="active" data-pane="thumbs">Halaman</button><button data-pane="search">Cari</button></div>
+        <div class="tabs"><button class="active" data-pane="thumbs">{{ __('Halaman') }}</button><button data-pane="search">{{ __('Cari') }}</button></div>
         <div class="pane" id="pane-thumbs"></div>
         <div class="pane d-none" id="pane-search">
-            <form class="rd-search mb-2" id="searchForm"><input type="search" id="searchInput" placeholder="Cari kata dalam buku…" autocomplete="off"></form>
+            <form class="rd-search mb-2" id="searchForm"><input type="search" id="searchInput" placeholder="{{ __('Cari kata dalam buku…') }}" autocomplete="off"></form>
             <div class="small" style="color:rgba(255,255,255,.5)" id="searchStatus"></div>
             <div id="searchResults"></div>
         </div>
     </aside>
     <div class="rd-viewer {{ $isPreview ? 'with-banner' : '' }}" id="viewer">
         @if($isPreview)
-            <div class="rd-banner floating">Anda sedang melihat pratinjau {{ $book->preview_pages }} halaman pertama. <a href="{{ route('register') }}">Daftar</a> atau <a href="{{ route('login') }}">masuk</a> untuk membaca buku lengkap.</div>
+            <div class="rd-banner floating">{!! __('Anda sedang melihat pratinjau :n halaman pertama. :register atau :login untuk membaca buku lengkap.', ['n' => (int) $book->preview_pages, 'register' => '<a href="' . e(route('register')) . '">' . e(__('Daftar')) . '</a>', 'login' => '<a href="' . e(route('login')) . '">' . e(__('masuk')) . '</a>']) !!}</div>
         @endif
-        <div class="rd-loading" id="loading"><div class="text-center"><div class="spinner-border mb-3"></div><div class="small">Memuat buku…</div></div></div>
+        <div class="rd-loading" id="loading"><div class="text-center"><div class="spinner-border mb-3"></div><div class="small">{{ __('Memuat buku…') }}</div></div></div>
         <div id="pages"></div>
     </div>
 </div>
@@ -115,7 +115,7 @@ async function init() {
             standardFontDataUrl: "{{ asset('vendor/pdfjs/standard_fonts') }}/",
         }).promise;
     } catch (e) {
-        $('loading').innerHTML = '<div class="text-center p-4"><i class="bi bi-exclamation-triangle fs-1"></i><p class="mt-2">Buku gagal dimuat. Pastikan Anda masih login lalu muat ulang halaman.</p></div>';
+        $('loading').innerHTML = '<div class="text-center p-4"><i class="bi bi-exclamation-triangle fs-1"></i><p class="mt-2">' + @js(__('Buku gagal dimuat. Pastikan Anda masih login lalu muat ulang halaman.')) + '</p></div>';
         return;
     }
     $('pageCount').textContent = pdf.numPages;
@@ -260,8 +260,8 @@ $('searchForm').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const q = $('searchInput').value.trim();
     const out = $('searchResults'); out.innerHTML = '';
-    if (q.length < 2) { $('searchStatus').textContent = 'Ketik minimal 2 karakter.'; return; }
-    $('searchStatus').textContent = 'Mencari…';
+    if (q.length < 2) { $('searchStatus').textContent = @js(__('Ketik minimal 2 karakter.')); return; }
+    $('searchStatus').textContent = @js(__('Mencari…'));
     let hits = 0, hasText = false;
     const ql = q.toLowerCase();
     for (let i = 1; i <= pdf.numPages; i++) {
@@ -274,12 +274,12 @@ $('searchForm').addEventListener('submit', async (ev) => {
             const snippet = esc(t.slice(s, idx)) + '<mark>' + esc(t.slice(idx, idx + q.length)) + '</mark>' + esc(t.slice(idx + q.length, idx + q.length + 50));
             const a = document.createElement('a');
             a.className = 'rd-result';
-            a.innerHTML = `<strong>Hlm ${i}</strong> · …${snippet}…`;
+            a.innerHTML = `<strong>${esc(@js(__('Hlm :n')).replace(':n', i))}</strong> · …${snippet}…`;
             a.onclick = () => goTo(i);
             out.appendChild(a);
         }
     }
-    $('searchStatus').textContent = !hasText ? 'PDF ini tidak memiliki lapisan teks (hasil pindaian), pencarian tidak didukung.' : `${hits} halaman ditemukan.`;
+    $('searchStatus').textContent = !hasText ? @js(__('PDF ini tidak memiliki lapisan teks (hasil pindaian), pencarian tidak didukung.')) : @js(__(':n halaman ditemukan.')).replace(':n', hits);
 });
 
 // Kontrol

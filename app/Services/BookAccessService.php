@@ -61,13 +61,13 @@ class BookAccessService
     public static function reasonMessage(?string $reason): string
     {
         return match ($reason) {
-            'login' => 'Silakan masuk atau daftar sebagai anggota untuk membaca buku ini.',
-            'blocked' => 'Akun Anda sedang dinonaktifkan. Hubungi administrator.',
-            'unverified' => 'Verifikasi email Anda terlebih dahulu untuk membaca buku.',
-            'unpublished', 'unavailable' => 'Buku ini belum tersedia untuk dibaca.',
-            'no_file' => 'Berkas buku belum diunggah.',
-            'restricted' => 'Buku ini hanya tersedia untuk anggota tertentu. Hubungi administrator untuk meminta akses.',
-            default => 'Akses ditolak.',
+            'login' => __('Silakan masuk atau daftar sebagai anggota untuk membaca buku ini.'),
+            'blocked' => __('Akun Anda sedang dinonaktifkan. Hubungi administrator.'),
+            'unverified' => __('Verifikasi email Anda terlebih dahulu untuk membaca buku.'),
+            'unpublished', 'unavailable' => __('Buku ini belum tersedia untuk dibaca.'),
+            'no_file' => __('Berkas buku belum diunggah.'),
+            'restricted' => __('Buku ini hanya tersedia untuk anggota tertentu. Hubungi administrator untuk meminta akses.'),
+            default => __('Akses ditolak.'),
         };
     }
 }

@@ -32,7 +32,7 @@ class Publication extends Model
         return $this->doiUrl() ?? $this->url;
     }
 
-    public function typeLabel(): string { return self::TYPES[$this->type] ?? $this->type; }
+    public function typeLabel(): string { return __(self::TYPES[$this->type] ?? $this->type); }
 
     /**
      * Sitasi gaya APA 7. Buku: judul miring lalu penerbit; bab buku: "In" + judul

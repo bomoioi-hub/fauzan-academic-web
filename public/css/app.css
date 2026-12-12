@@ -263,3 +263,10 @@ main { counter-reset: pasal; }
   .article-body { font-size: 1.06rem; }
   .hero-stats .num { font-size: 1.5rem; }
 }
+
+/* Pemilih bahasa: dua kode singkat, yang aktif bertinta penuh */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.lang-switch a { font-size: .8125rem; font-weight: 500; letter-spacing: .02em; line-height: 1; padding: .375rem .5rem; border-radius: 6px; color: var(--muted); font-variant-numeric: tabular-nums; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a.active { background: var(--paper-2); color: var(--ink); }
+.lang-switch a:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 1px; }

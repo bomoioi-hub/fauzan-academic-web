@@ -16,6 +16,6 @@ class Experience extends Model
 
     public function period(): string
     {
-        return ($this->start_year ?: '?') . ' – ' . ($this->is_current ? 'Sekarang' : ($this->end_year ?: '?'));
+        return ($this->start_year ?: '?') . ' – ' . ($this->is_current ? __('Sekarang') : ($this->end_year ?: '?'));
     }
 }

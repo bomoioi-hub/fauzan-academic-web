@@ -3,10 +3,10 @@
         <div class="contact-line"><div class="ico"><i class="bi bi-envelope"></i></div><div><div class="small text-muted">Email</div><a href="mailto:{{ $settings->get('contact_email') }}" class="fw-medium">{{ $settings->get('contact_email') }}</a></div></div>
     @endif
     @if($settings->get('contact_phone'))
-        <div class="contact-line"><div class="ico"><i class="bi bi-telephone"></i></div><div><div class="small text-muted">Telepon</div><span class="fw-medium">{{ $settings->get('contact_phone') }}</span></div></div>
+        <div class="contact-line"><div class="ico"><i class="bi bi-telephone"></i></div><div><div class="small text-muted">{{ __('Telepon') }}</div><span class="fw-medium">{{ $settings->get('contact_phone') }}</span></div></div>
     @endif
     @if($settings->get('contact_address'))
-        <div class="contact-line"><div class="ico"><i class="bi bi-geo-alt"></i></div><div><div class="small text-muted">Alamat</div><span class="fw-medium">{{ $settings->get('contact_address') }}</span></div></div>
+        <div class="contact-line"><div class="ico"><i class="bi bi-geo-alt"></i></div><div><div class="small text-muted">{{ __('Alamat') }}</div><span class="fw-medium">{{ $settings->get('contact_address') }}</span></div></div>
     @endif
 </div>
 @if(count($settings->socialLinks()))

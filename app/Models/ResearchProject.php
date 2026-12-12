@@ -19,6 +19,6 @@ class ResearchProject extends Model
         if (! $this->start_year) {
             return '';
         }
-        return $this->start_year . ($this->end_year && $this->end_year != $this->start_year ? ' – ' . $this->end_year : ($this->status === 'ongoing' ? ' – sekarang' : ''));
+        return $this->start_year . ($this->end_year && $this->end_year != $this->start_year ? ' – ' . $this->end_year : ($this->status === 'ongoing' ? ' – ' . __('sekarang') : ''));
     }
 }
