@@ -16,43 +16,43 @@
         ]],
         ['Konten', [
             ['admin.books.index', 'bi-book', 'E-Book', 'admin.books.*'],
-            ['admin.book-categories.index', 'bi-tags', 'Kategori Buku', 'admin.book-categories.*'],
-            ['admin.posts.index', 'bi-journal-richtext', 'Artikel Blog', 'admin.posts.*'],
-            ['admin.blog-categories.index', 'bi-folder2', 'Kategori Artikel', 'admin.blog-categories.*'],
-            ['admin.blog-tags.index', 'bi-hash', 'Tag Artikel', 'admin.blog-tags.*'],
+            ['admin.book-categories.index', 'bi-tags', 'Kategori buku', 'admin.book-categories.*'],
+            ['admin.posts.index', 'bi-journal-richtext', 'Artikel blog', 'admin.posts.*'],
+            ['admin.blog-categories.index', 'bi-folder2', 'Kategori artikel', 'admin.blog-categories.*'],
+            ['admin.blog-tags.index', 'bi-hash', 'Tag artikel', 'admin.blog-tags.*'],
             ['admin.publications.index', 'bi-file-earmark-text', 'Publikasi', 'admin.publications.*'],
-            ['admin.media-articles.index', 'bi-newspaper', 'Opini di Media', 'admin.media-articles.*'],
-            ['admin.research.index', 'bi-kanban', 'Penelitian & Proyek', 'admin.research.*'],
+            ['admin.media-articles.index', 'bi-newspaper', 'Opini di media', 'admin.media-articles.*'],
+            ['admin.research.index', 'bi-kanban', 'Penelitian & proyek', 'admin.research.*'],
         ]],
-        ['Profil & Situs', [
-            ['admin.profile.edit', 'bi-person-vcard', 'Profil Pemilik', 'admin.profile.*'],
-            ['admin.settings.edit', 'bi-sliders', 'Pengaturan Website', 'admin.settings.*'],
+        ['Profil & situs', [
+            ['admin.profile.edit', 'bi-person-vcard', 'Profil pemilik', 'admin.profile.*'],
+            ['admin.settings.edit', 'bi-sliders', 'Pengaturan website', 'admin.settings.*'],
         ]],
         ['Pengguna', [
             ['admin.members.index', 'bi-people', 'Anggota', 'admin.members.*'],
-            ['admin.messages.index', 'bi-envelope', 'Pesan Masuk', 'admin.messages.*', $newMessages],
+            ['admin.messages.index', 'bi-envelope', 'Pesan masuk', 'admin.messages.*', $newMessages],
         ]],
         ['Keamanan', [
-            ['admin.audit.index', 'bi-activity', 'Audit Log', 'admin.audit.*'],
-            ['admin.backups.index', 'bi-database-down', 'Backup & Restore', 'admin.backups.*'],
-            ['admin.security.index', 'bi-shield-check', 'Status Keamanan', 'admin.security.*'],
+            ['admin.audit.index', 'bi-activity', 'Audit log', 'admin.audit.*'],
+            ['admin.backups.index', 'bi-database-down', 'Backup & restore', 'admin.backups.*'],
+            ['admin.security.index', 'bi-shield-check', 'Status keamanan', 'admin.security.*'],
         ]],
     ];
 @endphp
 <aside class="adm-side" id="admSide">
     <a href="{{ route('admin.dashboard') }}" class="brand text-decoration-none">
         <span class="brand-mark">{{ $settings->get('logo_text', 'FNA') }}</span>
-        <span class="lh-sm">Dashboard<br><small class="fw-normal" style="font-family: var(--font-sans); font-size: .72rem; color: rgba(255,255,255,.5)">Super Admin</small></span>
+        <span><span class="t1 d-block">Panel admin</span><span class="t2 d-block">{{ auth()->user()->role?->name ?? 'Super Admin' }}</span></span>
     </a>
     <nav>
         @foreach($menu as [$group, $items])
             <div class="grp">{{ $group }}</div>
             @foreach($items as $it)
-                <a href="{{ route($it[0]) }}" class="item {{ request()->routeIs($it[3]) ? 'active' : '' }}"><i class="bi {{ $it[1] }}"></i>{{ $it[2] }}@if(!empty($it[4]))<span class="badge rounded-pill text-bg-warning">{{ $it[4] }}</span>@endif</a>
+                <a href="{{ route($it[0]) }}" class="item {{ request()->routeIs($it[3]) ? 'active' : '' }}"><i class="bi {{ $it[1] }}" aria-hidden="true"></i>{{ $it[2] }}@if(!empty($it[4]))<span class="count" aria-label="{{ $it[4] }} baru">{{ $it[4] }}</span>@endif</a>
             @endforeach
         @endforeach
         <div class="grp">Situs</div>
-        <a href="{{ route('home') }}" target="_blank" class="item"><i class="bi bi-box-arrow-up-right"></i>Lihat Website</a>
+        <a href="{{ route('home') }}" target="_blank" class="item"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Lihat website</a>
     </nav>
 </aside>
 <div class="adm-backdrop" onclick="document.getElementById('admSide').classList.remove('open')"></div>
